@@ -320,6 +320,8 @@ class Inventario:
 # Receta asociada a una atención; descuenta el stock al generarse.
 class RecetaMedica:
     def __init__(self, codigo, atencion, medicamento, cantidad):
+        if type(cantidad) is not int:
+            raise ValueError('La cantidad debe ser un numero entero')
         if cantidad <= 0 or cantidad > medicamento.get_stock():
             raise ValueError('Cantidad inválida o stock insuficiente')
         self._codigo, self._atencion = codigo, atencion
