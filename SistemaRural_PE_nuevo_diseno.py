@@ -285,6 +285,8 @@ class Medicamento:
         self._nombre = nombre
 
     def set_stock(self, stock):
+        if type(stock) is not int:
+            raise ValueError('El stock debe ser un numero entero')
         if not 0 <= stock <= STOCK_MAXIMO:
             raise ValueError(f'Stock fuera del rango 0 a {STOCK_MAXIMO}')
         self._stock = stock
