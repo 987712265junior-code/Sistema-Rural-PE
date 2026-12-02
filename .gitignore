@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.vscode/
+*.pyc
+*.db
+*.db-*
+*.sqlite*
+backups/
+datos/
+reportes/
+.env
