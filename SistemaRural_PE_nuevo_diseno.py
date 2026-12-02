@@ -1,4 +1,4 @@
-git status"""SISTEMARURAL-PE: prototipo académico con persistencia SQLite local."""
+"""SISTEMARURAL-PE: prototipo académico con persistencia SQLite local."""
 import base64
 import hashlib
 import hmac
