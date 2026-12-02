@@ -478,11 +478,11 @@ class MenuLateral(ttk.Frame):
         self.actual = None
         self.columnconfigure(1, weight=1)
         self.rowconfigure(0, weight=1)
-        self.menu = tk.Frame(self, bg=COLOR_MENU, width=185)
+        self.menu = tk.Frame(self, bg=COLOR_MENU, width=220)
         self.menu.grid(row=0, column=0, sticky='ns')
         self.menu.grid_propagate(False)
         tk.Label(self.menu, text='SistemaRural-PE', bg=COLOR_MENU, fg='white',
-                 font=(FUENTE, 12, 'bold')).pack(anchor='w', padx=18, pady=(18, 14))
+                 font=(FUENTE, 14, 'bold')).pack(anchor='w', padx=20, pady=(22, 18))
         self.contenido = ttk.Frame(self)
         self.contenido.grid(row=0, column=1, sticky='nsew')
         self.contenido.rowconfigure(0, weight=1)
