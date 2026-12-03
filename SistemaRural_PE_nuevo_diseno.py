@@ -55,35 +55,47 @@ CLAVE = None  # Clave interna para proteger el DNI; se carga al abrir la base de
 # Validaciones
 # ---------------------------------------------------------------------------
 def nombre_valido(nombre):
+    if not isinstance(nombre, str):
+        return False
+
+    if any(c in nombre for c in '\n\r\t'):
+        return False
+
     limpio = nombre.strip()
     if not 3 <= len(limpio) <= 60:
         return False
-    partes = re.split(r"\s+|['\-’]", limpio)
+
+    partes = re.split(r"\s+|['\-]", limpio)
+
     for parte in partes:
         if not parte or not parte.isalpha():
             return False
+
         palabra = parte.casefold()
+
         if re.search(r'(.)\1{2,}', palabra):
             return False
+
         if len(palabra) >= 3 and not any(c in 'aeiouyáéíóúü' for c in palabra):
             return False
+
         if palabra in {'asdf', 'asdfgh', 'qwerty', 'qwert', 'zxcv', 'zxcvbn', 'abcde', 'test', 'prueba'}:
             return False
-    return True
 
+    return True
 
 def codigo_valido(codigo):
     return re.fullmatch(PATRON_CODIGO, codigo) is not None
 
-
 def validar_dni(dni):
+    if not isinstance(dni, str):
+        raise ValueError('El DNI debe ser una cadena de texto')
     if len(dni) != 8 or not dni.isascii() or not dni.isdigit():
         raise ValueError('El DNI debe tener exactamente 8 dígitos')
     if any(dni.count(n) > 2 for n in '0123456789'):
         raise ValueError('Ningún dígito puede repetirse más de dos veces')
     if dni in '0123456789' or dni in '9876543210':
         raise ValueError('No se permiten secuencias consecutivas completas')
-
 
 def normalizar_hora(texto):
     if not re.fullmatch(r"[0-9]{2}:[0-9]{2}",texto): raise ValueError("Usa HH:MM")
