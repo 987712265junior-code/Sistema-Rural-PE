@@ -55,22 +55,34 @@ CLAVE = None  # Clave interna para proteger el DNI; se carga al abrir la base de
 # Validaciones
 # ---------------------------------------------------------------------------
 def nombre_valido(nombre):
+    if not isinstance(nombre, str):
+        return False
+
+    if any(c in nombre for c in '\n\r\t'):
+        return False
+
     limpio = nombre.strip()
     if not 3 <= len(limpio) <= 60:
         return False
-    partes = re.split(r"\s+|['\-’]", limpio)
+
+    partes = re.split(r"\s+|['\-]", limpio)
+
     for parte in partes:
         if not parte or not parte.isalpha():
             return False
+
         palabra = parte.casefold()
+
         if re.search(r'(.)\1{2,}', palabra):
             return False
+
         if len(palabra) >= 3 and not any(c in 'aeiouyáéíóúü' for c in palabra):
             return False
+
         if palabra in {'asdf', 'asdfgh', 'qwerty', 'qwert', 'zxcv', 'zxcvbn', 'abcde', 'test', 'prueba'}:
             return False
-    return True
 
+    return True
 
 def codigo_valido(codigo):
     return re.fullmatch(PATRON_CODIGO, codigo) is not None
