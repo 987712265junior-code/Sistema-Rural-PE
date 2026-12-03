@@ -87,15 +87,15 @@ def nombre_valido(nombre):
 def codigo_valido(codigo):
     return re.fullmatch(PATRON_CODIGO, codigo) is not None
 
-
 def validar_dni(dni):
+    if not isinstance(dni, str):
+        raise ValueError('El DNI debe ser una cadena de texto')
     if len(dni) != 8 or not dni.isascii() or not dni.isdigit():
         raise ValueError('El DNI debe tener exactamente 8 dígitos')
     if any(dni.count(n) > 2 for n in '0123456789'):
         raise ValueError('Ningún dígito puede repetirse más de dos veces')
     if dni in '0123456789' or dni in '9876543210':
         raise ValueError('No se permiten secuencias consecutivas completas')
-
 
 def normalizar_hora(texto):
     if not re.fullmatch(r"[0-9]{2}:[0-9]{2}",texto): raise ValueError("Usa HH:MM")
