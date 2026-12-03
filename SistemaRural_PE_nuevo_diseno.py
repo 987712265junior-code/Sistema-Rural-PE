@@ -85,6 +85,12 @@ def nombre_valido(nombre):
     return True
 
 def codigo_valido(codigo):
+    if not isinstance(codigo, str):
+        return False
+
+    if not codigo:
+        return False
+
     return re.fullmatch(PATRON_CODIGO, codigo) is not None
 
 def validar_dni(dni):
